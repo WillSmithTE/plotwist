@@ -86,10 +86,10 @@ export const useTvSeriesListQuery = (variant: TvSeriesListVariant) => {
   const filters: DiscoverTvSeriesFilters = {
     ...variantFilters,
     with_genres: searchParams.get('genres'),
-    'air_date.gte':
-      variantFilters['air_date.gte'] ?? searchParams.get('air_date.gte'),
-    'air_date.lte':
-      variantFilters['air_date.lte'] ?? searchParams.get('air_date.lte'),
+    'air_date.gte': variantFilters['air_date.gte'],
+    'air_date.lte': variantFilters['air_date.lte'],
+    'first_air_date.gte': searchParams.get('first_air_date.gte'),
+    'first_air_date.lte': searchParams.get('first_air_date.lte'),
     with_original_language: searchParams.get('with_original_language'),
     sort_by: variantFilters.sort_by ?? searchParams.get('sort_by'),
     with_watch_providers,

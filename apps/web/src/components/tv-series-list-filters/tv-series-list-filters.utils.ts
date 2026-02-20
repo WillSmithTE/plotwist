@@ -105,9 +105,9 @@ export const getDefaultValues = (
     : parseList('with_watch_providers')
 
   return {
-    air_date: {
-      gte: getDate('air_date.gte'),
-      lte: getDate('air_date.lte'),
+    first_air_date: {
+      gte: getDate('first_air_date.gte'),
+      lte: getDate('first_air_date.lte'),
     },
     genres: parseList('genres'),
     with_watch_providers: defaultWatchProvidersIds,

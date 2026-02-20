@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 export const tvSeriesListFiltersSchema = z.object({
   genres: z.array(z.number()),
-  air_date: z.object({
+  first_air_date: z.object({
     gte: z.date().optional(),
     lte: z.date().optional(),
   }),
