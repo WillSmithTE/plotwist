@@ -26,14 +26,14 @@ export const ReleaseDateField = () => {
   const { dictionary, language } = useLanguage()
   const { control, watch } = useFormContext<MoviesListFiltersFormValues>()
 
-  const startDate = watch('release_date.gte')
-  const endDate = watch('release_date.lte')
+  const startDate = watch('primary_release_date.gte')
+  const endDate = watch('primary_release_date.lte')
 
   return (
     <div className="grid grid-cols-2 gap-2">
       <FormField
         control={control}
-        name="release_date.gte"
+        name="primary_release_date.gte"
         render={({ field: { onChange, value } }) => (
           <FormItem>
             <FormLabel>
@@ -97,7 +97,7 @@ export const ReleaseDateField = () => {
 
       <FormField
         control={control}
-        name="release_date.lte"
+        name="primary_release_date.lte"
         render={({ field: { onChange, value } }) => (
           <FormItem>
             <FormLabel>

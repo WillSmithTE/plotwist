@@ -111,9 +111,9 @@ export const getDefaultValues = (
     with_watch_providers: defaultWatchProvidersIds,
     with_original_language: getString('with_original_language'),
     watch_region: getString('watch_region'),
-    release_date: {
-      gte: getDate('release_date.gte'),
-      lte: getDate('release_date.lte'),
+    primary_release_date: {
+      gte: getDate('primary_release_date.gte'),
+      lte: getDate('primary_release_date.lte'),
     },
     sort_by: getString('sort_by'),
     vote_average: {

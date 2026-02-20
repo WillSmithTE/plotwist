@@ -44,8 +44,8 @@ function getVariantFilters(
       const { minDate, maxDate } = getDateRange('now_playing')
 
       return {
-        'release_date.gte': minDate,
-        'release_date.lte': maxDate,
+        'primary_release_date.gte': minDate,
+        'primary_release_date.lte': maxDate,
         with_release_type: '2|3',
         sort_by: 'popularity.desc',
       }
@@ -63,8 +63,8 @@ function getVariantFilters(
     case 'upcoming': {
       const { minDate, maxDate } = getDateRange('upcoming')
       return {
-        'release_date.gte': minDate,
-        'release_date.lte': maxDate,
+        'primary_release_date.gte': minDate,
+        'primary_release_date.lte': maxDate,
         with_release_type: '2|3',
         sort_by: 'popularity.desc',
       }
@@ -90,12 +90,12 @@ export const useMovieListQuery = (variant: MovieListVariant) => {
   const filters: DiscoverMovieFilters = {
     ...variantFilters,
     with_genres: searchParams.get('genres'),
-    'release_date.gte':
-      variantFilters['release_date.gte'] ??
-      searchParams.get('release_date.gte'),
-    'release_date.lte':
-      variantFilters['release_date.lte'] ??
-      searchParams.get('release_date.lte'),
+    'primary_release_date.gte':
+      variantFilters['primary_release_date.gte'] ??
+      searchParams.get('primary_release_date.gte'),
+    'primary_release_date.lte':
+      variantFilters['primary_release_date.lte'] ??
+      searchParams.get('primary_release_date.lte'),
     with_original_language: searchParams.get('with_original_language'),
     sort_by: variantFilters.sort_by ?? searchParams.get('sort_by'),
     with_watch_providers,
