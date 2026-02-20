@@ -90,12 +90,10 @@ export const useMovieListQuery = (variant: MovieListVariant) => {
   const filters: DiscoverMovieFilters = {
     ...variantFilters,
     with_genres: searchParams.get('genres'),
-    'release_date.gte':
-      variantFilters['release_date.gte'] ??
-      searchParams.get('release_date.gte'),
-    'release_date.lte':
-      variantFilters['release_date.lte'] ??
-      searchParams.get('release_date.lte'),
+    'release_date.gte': variantFilters['release_date.gte'],
+    'release_date.lte': variantFilters['release_date.lte'],
+    'primary_release_date.gte': searchParams.get('primary_release_date.gte'),
+    'primary_release_date.lte': searchParams.get('primary_release_date.lte'),
     with_original_language: searchParams.get('with_original_language'),
     sort_by: variantFilters.sort_by ?? searchParams.get('sort_by'),
     with_watch_providers,

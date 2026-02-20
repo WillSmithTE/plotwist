@@ -27,14 +27,14 @@ export const AirDateField = () => {
   const { dictionary, language } = useLanguage()
   const { control, watch } = useFormContext<TvSeriesListFiltersFormValues>()
 
-  const startDate = watch('air_date.gte')
-  const endDate = watch('air_date.lte')
+  const startDate = watch('first_air_date.gte')
+  const endDate = watch('first_air_date.lte')
 
   return (
     <div className="grid grid-cols-2 gap-2">
       <FormField
         control={control}
-        name="air_date.gte"
+        name="first_air_date.gte"
         render={({ field: { onChange, value } }) => (
           <FormItem>
             <FormLabel>
@@ -98,7 +98,7 @@ export const AirDateField = () => {
 
       <FormField
         control={control}
-        name="air_date.lte"
+        name="first_air_date.lte"
         render={({ field: { onChange, value } }) => (
           <FormItem>
             <FormLabel>
